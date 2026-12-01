@@ -25,93 +25,118 @@ export type CaseStudy = {
   screens: string[]
 }
 
+export type Experience = {
+  company: string
+  role: string
+  period: string
+  location: string
+  highlights: string[]
+}
+
 export const portfolio = {
   name: "Kirk Zane Fernando",
   eyebrow: "Portfolio 2026",
-  roles: ["Full Stack Developer", "Backend-Focused Developer", "Software Engineering Intern"],
+  roles: ["Web Developer", "Database Administrator", "IT Graduate"],
   impactLine:
-    "Recent work: stabilized role-based search + pagination and introduced safer account deactivation flows.",
+    "Currently maintaining production databases at Accenture after building JavaScript and MongoDB applications at Gallium31.",
   tagline:
-    "Backend-focused intern building reliable APIs and scalable systems while preparing for full-time software engineering roles after graduation.",
-  location: "Rizal, Philippines",
+    "Web developer and database administrator building responsive JavaScript applications, secure APIs, and dependable data solutions.",
+  location: "Binangonan, Calabarzon, Philippines",
   email: "kirkzanemf@gmail.com",
-  openTo: "Entry-level backend and full stack roles after graduation",
+  openTo: "Web development and database opportunities",
   availability: {
-    status: "Internship in progress",
-    statusDetail: "Expected to finish in April 2026 (3rd week).",
-    ojtWindow: "December 2025 - April 2026 (3rd week, expected)",
-    ojtDetail: "OJT at Gallium, focused on backend delivery, debugging, and feature reliability.",
-    graduationTarget: "September 2026",
+    status: "Working at Accenture",
+    statusDetail: "Database Administrator, September 2026 - Present.",
+    currentWindow: "September 2026 - Present",
+    ojtWindow: "January - May 2026",
+    ojtDetail: "Developer at Gallium31, building JavaScript and MongoDB web application features.",
+    graduationTarget: "BS Information Technology, 2026",
   },
   about:
-    "I am Kirk Zane Fernando, a backend-focused developer currently completing my on-the-job training while finishing my studies at STI College Ortigas-Cainta. I enjoy designing clean APIs, building database-backed services, and writing maintainable code that supports real product needs. During my internship, I focus on understanding business requirements, implementing backend features, and improving reliability through structured testing and debugging. As I move toward graduation, I am preparing to contribute as an entry-level engineer who can support both backend systems and full stack delivery.",
+    "I am Kirk Zane Fernando, an Information Technology graduate and web developer with hands-on experience across responsive frontends, JavaScript applications, MongoDB-backed APIs, JWT authentication, and production database administration. I enjoy working at the data layer behind applications, turning requirements into reliable solutions, and improving performance, security, and maintainability.",
   education: {
-    school: "STI College Ortigas-Cainta",
-    detail:
-      "Rizal | Southern Luzon. Campus location: STI Academic Center, Ortigas Avenue Extension, Cainta, Rizal.",
+    school: "STI College",
+    detail: "Bachelor of Science in Information Technology | 2022 - 2026",
     points: [
-      "Current student at STI College Ortigas-Cainta.",
-      "College programs offered by the campus include BS Information Technology and BS Computer Science.",
-      "Preparing for graduation and full-time software engineering roles in 2026.",
+      "Completed a Bachelor of Science in Information Technology.",
+      "Built practical experience across frontend development, backend APIs, and database systems.",
+      "Applied classroom foundations in professional web development and production database work.",
     ],
   },
   focus: [
-    "Building and testing REST APIs for reliable backend workflows",
-    "Strengthening backend fundamentals: authentication, validation, and SQL data modeling",
-    "Improving full stack delivery by connecting clean frontends to stable backend services",
+    "Building responsive JavaScript applications and REST APIs",
+    "Designing MongoDB data models and optimizing database queries",
+    "Securing applications with JWT authentication and access control",
   ],
   stackGroups: {
-    Backend: [
-      "Node.js",
-      "NestJS",
-      "REST API Design",
-      "Sequelize",
-      "MariaDB",
-      "SQL Databases",
-      "Error Handling",
-    ],
-    FullStack: ["HTML", "CSS", "JavaScript", "TypeScript", "React", "MUI", "API Integration"],
-    Workflow: [
-      "Git & GitHub",
-      "Postman",
-      "Docker Compose",
-      "Debugging",
-      "Documentation",
-      "Agile Collaboration",
-      "Code Review",
-    ],
+    "Web Development": ["JavaScript", "HTML5", "CSS3", "Frontend Development", "Responsive Design", "REST APIs"],
+    "Backend & Databases": ["MongoDB", "Data Modeling", "Query Optimization", "Database Administration", "Backup & Recovery"],
+    "Security & Tools": ["JWT Authentication", "Access Control", "Git"],
   },
+  experience: [
+    {
+      company: "Accenture in the Philippines",
+      role: "Database Administrator",
+      period: "September 2026 - Present",
+      location: "Philippines",
+      highlights: [
+        "Maintain production databases that power client applications, ensuring availability, data integrity, and performance.",
+        "Troubleshoot data-layer issues and optimize queries to keep dependent applications fast and reliable.",
+        "Manage access, backups, and migrations while working with developers to turn requirements into solid data solutions.",
+      ],
+    },
+    {
+      company: "Gallium31 Corporation",
+      role: "Developer",
+      period: "January - May 2026",
+      location: "Makati, Philippines",
+      highlights: [
+        "Built and maintained web application features using JavaScript and MongoDB.",
+        "Implemented secure authentication and protected routes with JSON Web Tokens (JWT).",
+        "Designed database schemas and API endpoints, and debugged issues to improve stability.",
+      ],
+    },
+    {
+      company: "Assumpta Dog and Cat Clinic - Cainta",
+      role: "Frontend Developer",
+      period: "October 2024 - April 2025",
+      location: "Philippines",
+      highlights: [
+        "Designed and developed responsive, user-friendly web interfaces for a veterinary clinic.",
+        "Turned client requirements into functional, cross-browser and mobile-friendly pages, and maintained the site based on feedback.",
+      ],
+    },
+  ] as Experience[],
   projects: [
     {
       id: "gallium",
-      title: "Gallium31 HMM/Abiso Platform (OJT)",
-      category: "Internship",
+      title: "Gallium31 Web Application",
+      category: "Professional",
       summary:
-        "Contributing to an internal logistics platform spanning a React + MUI admin UI, a NestJS API with Sequelize + MariaDB, and an Nginx router orchestrated via Docker Compose, with focus on reliable operator workflows and access safety.",
-      role: "Backend + UI reliability",
-      focus: "Search/sort consistency, access safety, mobile responsiveness",
-      tags: ["NestJS", "React", "MUI", "Sequelize", "MariaDB", "Nginx", "Docker Compose"],
+        "Built and maintained JavaScript web application features backed by MongoDB, with secure JWT authentication and reliable API endpoints.",
+      role: "Developer",
+      focus: "JavaScript features, secure authentication, database-backed APIs",
+      tags: ["JavaScript", "MongoDB", "REST APIs", "JWT", "Data Modeling"],
       highlights: [
-        "Reworked search/sort/filter pipelines so pagination, row counts, and empty states stay consistent across role-based dashboards.",
-        "Improved mobile responsiveness on admin surfaces and dialogs by tightening layout breakpoints and responsive typography.",
-        "Implemented a safer company removal flow that archives member profiles and deactivates users only when no active profiles remain (NDA-safe).",
+        "Built and maintained web application features using JavaScript and MongoDB.",
+        "Implemented secure authentication and protected routes with JSON Web Tokens.",
+        "Designed database schemas and API endpoints, then debugged issues to improve stability.",
       ],
     },
     {
       id: "assumpta",
-      title: "Web-Based Payroll Management System for Assumpta Dog & Cat Clinic Cainta Branch",
-      category: "Capstone",
+      title: "Assumpta Dog and Cat Clinic Website",
+      category: "Client Project",
       summary:
-        "Built during 4th year as a capstone to automate attendance, payroll, payslips, and leave workflows for Assumpta Dog & Cat Clinic Cainta branch.",
-      role: "Full-stack capstone",
-      focus: "Attendance, payroll, leave workflows",
-      tags: ["Payroll Automation", "Attendance QR", "Leave Management", "Vercel", "Render", "Neon"],
+        "Designed and developed responsive, user-friendly web interfaces for a veterinary clinic, translating client requirements into functional pages.",
+      role: "Frontend Developer",
+      focus: "Responsive design, cross-browser support, client feedback",
+      tags: ["JavaScript", "HTML5", "CSS3", "Responsive Design", "Frontend Development"],
       highlights: [
-        "Implemented admin/employee login with role-based access for HR and staff workflows.",
-        "Added attendance monitoring with QR-based time in/time out and overtime-aware records.",
-        "Built payroll and payslip modules with leave request/response processing and salary visibility.",
+        "Designed responsive and user-friendly interfaces for the clinic.",
+        "Delivered cross-browser and mobile-friendly pages from client requirements.",
+        "Maintained and refined the website based on stakeholder feedback.",
       ],
-      link: "https://assumpta-payroll.vercel.app",
     },
     {
       id: "zgarage",
@@ -130,7 +155,7 @@ export const portfolio = {
       embedUrl: "https://ecstazane.github.io/zGarage/",
     },
   ] as Project[],
-  caseStudies: [
+  legacyCaseStudies: [
     {
       id: "gallium-search-flow",
       projectId: "gallium",
@@ -255,9 +280,10 @@ export const portfolio = {
       ],
     },
   ] as CaseStudy[],
+  caseStudies: [] as CaseStudy[],
   socialLinks: [
     { label: "GitHub", url: "https://github.com/ecstazane" },
-    { label: "LinkedIn", url: "https://www.linkedin.com/in/kirk-zane-fernando-6613b6387/" },
+    { label: "LinkedIn", url: "https://www.linkedin.com/in/kirk-zanefernando-6613b6387/" },
     { label: "Gallium31", url: "https://www.gallium31.com/" },
   ],
 }

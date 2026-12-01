@@ -38,6 +38,174 @@
   }
 }
 
+html {
+  scroll-behavior: smooth;
+}
+
+.portfolio-shell {
+  --portfolio-line: rgba(255, 255, 255, 0.075);
+}
+
+.portfolio-intro {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: grid;
+  place-content: center;
+  gap: 1.25rem;
+  background: #e11d2e;
+  color: white;
+  text-align: center;
+  clip-path: inset(0 0 100% 0);
+  pointer-events: none;
+  transition: clip-path 1s cubic-bezier(.76, 0, .24, 1) .1s;
+}
+
+.portfolio-intro.is-active {
+  clip-path: inset(0 0 0 0);
+  transition: none;
+}
+
+.portfolio-intro-mark {
+  font-size: clamp(4rem, 12vw, 9rem);
+  font-weight: 800;
+  letter-spacing: -.08em;
+  line-height: .8;
+  animation: portfolio-intro-mark .8s cubic-bezier(.16, 1, .3, 1) both;
+}
+
+.portfolio-intro-line {
+  height: 1px;
+  width: min(20rem, 60vw);
+  background: rgba(255,255,255,.65);
+  transform-origin: left;
+  animation: portfolio-intro-line .9s cubic-bezier(.16, 1, .3, 1) .15s both;
+}
+
+.portfolio-intro span {
+  font-size: .65rem;
+  font-weight: 700;
+  letter-spacing: .28em;
+  text-transform: uppercase;
+}
+
+.portfolio-pointer-glow {
+  left: calc(var(--pointer-x, 10vw) - 27.5vw);
+  top: calc(var(--pointer-y, 10vh) - 27.5vw);
+  transition: left .7s cubic-bezier(.16, 1, .3, 1), top .7s cubic-bezier(.16, 1, .3, 1);
+}
+
+.portfolio-nav {
+  animation: portfolio-nav-in .9s cubic-bezier(.16, 1, .3, 1) 1.25s both;
+}
+
+.portfolio-hero > *:not(.portfolio-hero-title) {
+  animation: portfolio-fade-up .9s cubic-bezier(.16, 1, .3, 1) 1.35s both;
+}
+
+.portfolio-display {
+  font-family: "Geist Variable", sans-serif;
+  text-wrap: balance;
+}
+
+.portfolio-grid {
+  background-image:
+    linear-gradient(to right, var(--portfolio-line) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--portfolio-line) 1px, transparent 1px);
+  background-size: 72px 72px;
+  mask-image: linear-gradient(to bottom, black, transparent 92%);
+}
+
+.portfolio-marquee {
+  animation: portfolio-marquee 24s linear infinite;
+}
+
+.portfolio-hero-title {
+  animation: portfolio-hero-in 1.2s cubic-bezier(.16, 1, .3, 1) 1.1s both;
+  transform-origin: left bottom;
+}
+
+.portfolio-project-card::after {
+  content: "";
+  position: absolute;
+  inset: -30%;
+  background: linear-gradient(115deg, transparent 40%, rgba(255,255,255,.15) 50%, transparent 60%);
+  transform: translateX(-70%) rotate(8deg);
+  transition: transform 1.1s cubic-bezier(.16, 1, .3, 1);
+  pointer-events: none;
+}
+
+.portfolio-project-card:hover::after {
+  transform: translateX(70%) rotate(8deg);
+}
+
+.portfolio-project-card {
+  animation: portfolio-project-in .75s cubic-bezier(.16, 1, .3, 1) both;
+}
+
+.portfolio-reveal {
+  opacity: 0;
+  transform: translateY(110px);
+  transition:
+    opacity 1s cubic-bezier(.16, 1, .3, 1),
+    transform 1.25s cubic-bezier(.16, 1, .3, 1);
+}
+
+.portfolio-reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@supports (animation-timeline: view()) {
+  .portfolio-grid { transform: translateY(calc(var(--portfolio-scroll, 0px) * .04)); }
+}
+
+@keyframes portfolio-marquee {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+
+@keyframes portfolio-hero-in {
+  from { opacity: 0; transform: translateY(100%) skewY(4deg); filter: blur(12px); }
+  to { opacity: 1; transform: translateY(0) skewY(0); filter: blur(0); }
+}
+
+@keyframes portfolio-intro-mark {
+  from { opacity: 0; transform: translateY(60px) scale(.9); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+@keyframes portfolio-intro-line {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}
+
+@keyframes portfolio-nav-in {
+  from { opacity: 0; transform: translateY(-35px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes portfolio-fade-up {
+  from { opacity: 0; transform: translateY(35px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes portfolio-project-in {
+  from { opacity: 0; transform: translateY(45px) scale(.985); filter: blur(8px); }
+  to { opacity: 1; transform: translateY(0) scale(1); filter: blur(0); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .portfolio-marquee { animation: none; }
+  .portfolio-intro { display: none; }
+  .portfolio-nav,
+  .portfolio-hero-title,
+  .portfolio-hero > *,
+  .portfolio-project-card { animation: none; }
+  .portfolio-reveal { opacity: 1; transform: none; transition: none; }
+}
+
 :root {
   --background: oklch(1 0 0);
   --foreground: oklch(0.145 0 0);
