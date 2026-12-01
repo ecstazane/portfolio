@@ -139,6 +139,40 @@ export const portfolio = {
       ],
     },
     {
+      id: "monostock",
+      title: "MonoStock Inventory Dashboard",
+      category: "Personal",
+      summary:
+        "A minimalist CRUD inventory dashboard for creating, editing, searching, and tracking products with persistent browser storage.",
+      role: "Frontend Developer",
+      focus: "CRUD workflows, local persistence, responsive data UI",
+      tags: ["JavaScript", "CRUD", "LocalStorage", "Responsive UI", "Accessibility"],
+      highlights: [
+        "Built complete create, read, update, and delete workflows for inventory records.",
+        "Added product search, low-stock indicators, and live inventory statistics.",
+        "Designed a clean responsive interface that works without a backend or installation.",
+      ],
+      link: "https://ecstazane.github.io/minimal-crud-dashboard/",
+      embedUrl: "https://ecstazane.github.io/minimal-crud-dashboard/",
+    },
+    {
+      id: "ctrl-glow",
+      title: "CTRL+GLOW Y2K Storefront",
+      category: "Personal",
+      summary:
+        "A playful Y2K-inspired ecommerce concept with product filters, a persistent shopping cart, and a responsive editorial storefront.",
+      role: "Frontend Developer + UI Designer",
+      focus: "Ecommerce interactions, visual direction, responsive shopping flow",
+      tags: ["JavaScript", "Ecommerce", "LocalStorage", "Y2K UI", "Responsive Design"],
+      highlights: [
+        "Created a distinctive Y2K visual system with expressive typography, chrome details, and bold product cards.",
+        "Implemented category filtering, cart quantity controls, and live subtotal calculations.",
+        "Persisted cart state in the browser and optimized the experience for desktop and mobile.",
+      ],
+      link: "https://ecstazane.github.io/y2k-ecommerce/",
+      embedUrl: "https://ecstazane.github.io/y2k-ecommerce/",
+    },
+    {
       id: "zgarage",
       title: "zGarage Interactive Web Experience",
       category: "Personal",
